@@ -1,7 +1,9 @@
 import type { CompanyUserAuthResult } from '@/company/types/company'
 import type { CompanyUser } from '@/company/types/company-user'
 import { useAuthStore } from '@/store/auth-store'
+import { useDebugStore } from '@/store/debug-store'
 import { ApiError, getApiErrorMessage, getApiFieldErrors } from '@/shared/api/api-error'
+import { withXdebugTrigger } from '@/shared/api/xdebug-trigger'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api'
 const API_VERSION = import.meta.env.VITE_API_VERSION ?? 'v1'
@@ -21,8 +23,11 @@ function normalizePath(path: string): string {
   return path.startsWith('/') ? path : `/${path}`
 }
 
+// Also used as the GET dedup key, so a debug and a non-debug request are never merged.
 function getApiUrl(path: string): string {
-  return `${API_BASE_URL}/${API_VERSION}${normalizePath(path)}`
+  const url = `${API_BASE_URL}/${API_VERSION}${normalizePath(path)}`
+
+  return import.meta.env.DEV ? withXdebugTrigger(url, useDebugStore.getState().xdebugEnabled) : url
 }
 
 function isUnauthorized(error: unknown): boolean {

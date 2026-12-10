@@ -21,6 +21,7 @@ import { getVisibleNavigationItems, ROUTE_ACCESS, type RouteAccess } from '@/nav
 import { PermissionRoute } from '@/permission-route'
 import { TotalDebtView } from '@/total-debt/components/total-debt-view'
 import { ProtectedRoute } from '@/protected-route'
+import { DebugModeToggle } from '@/shared/components/debug-mode-toggle'
 import { useAuthStore } from '@/store/auth-store'
 
 function Navigation() {
@@ -103,7 +104,9 @@ function guarded(access: RouteAccess, element: ReactNode) {
 
 function App() {
   return (
-    <Routes>
+    <>
+      <DebugModeToggle />
+      <Routes>
       <Route path="/" element={<Navigate to="/login" replace />} />
       <Route
         path="/login"
@@ -165,6 +168,7 @@ function App() {
       </Route>
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
+    </>
   )
 }
 
