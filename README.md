@@ -85,6 +85,10 @@ After changing dependencies, recreate the container so it gets a fresh `node_mod
 docker compose up -d --build --renew-anon-volumes dev
 ```
 
+#### Debugging the backend (Xdebug)
+
+The dev server shows a **Modo depuración (Xdebug)** switch in the bottom-right corner. While it is on, every API request gets `?XDEBUG_TRIGGER=1`, which starts a step-debug session in the backend. The backend's Xdebug uses `start_with_request=trigger` and connects to your IDE on port 9003. The setting is saved in `localStorage`. The switch and the parameter are not part of the production build.
+
 ### 3. First steps
 
 1. Open http://localhost:5173/register and register a company. Its CUIT and password make the admin login.
